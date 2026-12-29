@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2caa26c] - 2026-12-29 20:22:08 IST
+
+- **Progression**: `9575e9f` --> `2caa26c`
+- **Old Commit Hash**: `9575e9f`
+- **New Commit Hash**: `2caa26c`
+- **Timestamp (IST)**: `2026-12-29 20:22:08 IST`
+- **Commit Message**: `fix(ci): target Android SDK 36 for APK builds`
+
+### Progression Summary
+Updated the generated Android app configuration to compile against API 36.
+Kept the APK workflow compatible with both Kotlin and Groovy Gradle templates.
+Removed an unsupported Flutter action cache input.
+
+### Keylogger Report
+Local keylogger logs exist but were not accessed because they may contain sensitive keystrokes.
+The generated keylogger binary and local session logs remain excluded from Git.
+No keylogger-content comparison was performed.
+
+---
+
 ## [fb13f3a] - 2026-12-29 20:13:25 IST
 
 - **Progression**: `cd58984` --> `fb13f3a`
