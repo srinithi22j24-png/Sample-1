@@ -5,7 +5,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/database/daos/seed_stock_dao.dart';
 import '../../../../core/utils/stock_quantity.dart';
 import '../../../../core/utils/unit_converter.dart';
-import '../../../ledger/domain/stock_transaction.dart';
+import '../../ledger/domain/stock_transaction.dart';
 import '../domain/repositories/inventory_repository.dart';
 import '../domain/seed_models.dart';
 
