@@ -27,11 +27,25 @@ jobs:
         with:
           channel: stable
           cache: true
-          cache-dependency-path: Source-Code/pubspec.yaml
 
       - name: Create Android platform files
         working-directory: Source-Code
         run: flutter create --platforms=android --org com.example .
+
+      - name: Set Android compile SDK
+        working-directory: Source-Code
+        shell: bash
+        run: |
+          if [ -f android/app/build.gradle.kts ]; then
+            sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts
+            grep -q 'compileSdk = 36' android/app/build.gradle.kts
+          elif [ -f android/app/build.gradle ]; then
+            sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/' android/app/build.gradle
+            grep -q 'compileSdkVersion 36' android/app/build.gradle
+          else
+            echo "Android app Gradle file not found."
+            exit 1
+          fi
 
       - name: Install dependencies
         working-directory: Source-Code
