@@ -1,0 +1,58 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+          cache-dependency-path: Source-Code/pubspec.yaml
+
+      - name: Create Android platform files
+        working-directory: Source-Code
+        run: flutter create --platforms=android --org com.example .
+
+      - name: Install dependencies
+        working-directory: Source-Code
+        run: flutter pub get
+
+      - name: Generate Drift code
+        working-directory: Source-Code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Run tests
+        working-directory: Source-Code
+        run: flutter test
+
+      - name: Build release APK
+        working-directory: Source-Code
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: seed-stock-register-release-apk
+          path: Source-Code/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
