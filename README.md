@@ -1,4 +1,4 @@
-# Common-Template
+# Sample-1
 
 ## Download the Android APK
 
