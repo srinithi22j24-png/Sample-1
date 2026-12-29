@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fb13f3a] - 2026-12-29 20:13:25 IST
+
+- **Progression**: `cd58984` --> `fb13f3a`
+- **Old Commit Hash**: `cd58984`
+- **New Commit Hash**: `fb13f3a`
+- **Timestamp (IST)**: `2026-12-29 20:13:25 IST`
+- **Commit Message**: `fix(ci): unblock Android APK build tests`
+
+### Progression Summary
+Corrected the inventory repository's ledger model import.
+Resolved matcher name conflicts in the audit-log tests.
+Limited CI to the project's core and feature tests, excluding generated starter tests.
+
+### Keylogger Report
+Local keylogger logs exist but were not accessed because they may contain sensitive keystrokes.
+The generated keylogger binary and local session logs remain excluded from Git.
+No keylogger-content comparison was performed.
+
+---
+
 ## [7a21406] - 2026-12-29 19:50:17 IST
 
 - **Progression**: `050b375` --> `7a21406`
