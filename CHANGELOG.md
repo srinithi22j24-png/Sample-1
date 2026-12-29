@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7a21406] - 2026-12-29 19:50:17 IST
+
+- **Progression**: `050b375` --> `7a21406`
+- **Old Commit Hash**: `050b375`
+- **New Commit Hash**: `7a21406`
+- **Timestamp (IST)**: `2026-12-29 19:50:17 IST`
+- **Commit Message**: `feat(ci): build and publish Android APK artifact`
+
+### Progression Summary
+Added the seed stock register Flutter application with inventory, stock ledger, and tests.
+Added a persistent audit log for business-record edits and deletions.
+Added a GitHub Actions workflow to test, build, and upload a downloadable Android APK.
+
+### Keylogger Report
+Local keylogger logs exist but were not accessed because they may contain sensitive keystrokes.
+The generated keylogger binary and local session logs were excluded from the commit and push.
+No keylogger-content comparison was performed.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
